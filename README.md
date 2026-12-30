@@ -124,7 +124,7 @@ Push the repository to GitHub and enable **Settings -> Pages -> Deploy from bran
 ## Project Structure
 
 ```text
-01_Bates_Number/
+bates-number-calculator/
 ├── .gitignore
 ├── LICENSING.md
 ├── README.md
