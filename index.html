@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bates Number Calculator – Calculate Ranges &amp; Stamp PDFs | DiscoveryTechLab</title>
+  <meta name="description" content="Calculate Bates number ranges, create multi-document indexes, generate Excel formulas, and stamp PDF documents with the free DiscoveryTechLab Bates Number Calculator.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/bates-calculator.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "DiscoveryTechLab Bates Number Calculator",
+      "url": "https://discoverytechlab.com/bates-number-calculator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All modern web browsers",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Bates Range and Volume Calculator with prefix, separator, zero padding, optional suffix, and inclusive range math",
+        "Multi-Document Bates Index and Excel Formula Generator with CSV export",
+        "Browser PDF Bates Stamper supporting multiple files, margins, opposite-corner legends, individual downloads, and merged PDFs"
+      ],
+      "description": "Calculate Bates number ranges, create multi-document indexes, generate Excel formulas, and stamp PDF documents with the free DiscoveryTechLab Bates Number Calculator."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Bates number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Bates number is a unique sequential identifier assigned to a page in a document production. It commonly includes a prefix, separator, and numerical sequence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Bates numbering and regular page numbering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regular PDF page numbering usually starts again for each file. Bates numbering can continue across an entire production, making individual pages easier to reference across multiple documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate a Bates numbering range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subtract the starting number from the ending number and add one to calculate the inclusive page count.For example, 001001 through 001250 contains 250 pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate the ending Bates number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the total number of pages to the starting number and subtract one.For example, a production starting at 1001 with 250 pages ends at 1250."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Bates number should the next volume start with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The next volume normally begins with the number immediately after the previous volume's ending number, subject to the production protocol.If Volume 1 ends at ACME-001500, the next available number is ACME-001501."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many digits should a Bates number contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six digits are commonly used for smaller productions, while seven or eight digits may be appropriate for larger collections. The correct length depends on the expected volume and the agreed production format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Excel to generate Bates numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Excel's TEXT function can combine a prefix with a sequential number and leading zeros. Excel can also help prepare document-level indexes, but it does not stamp numbers onto PDF pages by itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I Bates stamp multiple PDF files together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A PDF stamping tool that supports multiple files can apply a continuous sequence across the selected documents. Confirm the file order and page counts before processing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I skip the first page of a PDF when Bates stamping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some tools provide an option to skip a selected page. Whether that is appropriate depends on the production instructions. Check whether the skipped page should remain unnumbered or be handled another way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Bates numbers required by every court?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No single Bates numbering format is required for every legal matter. Requirements can depend on court rules, local procedures, agreements between the parties, and the applicable ESI protocol."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the DiscoveryTechLab Bates Number Calculator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The DiscoveryTechLab Bates Number Calculator is presented as a free browser-based utility. It includes range calculation, multi-document indexing, Excel formula generation, and PDF Bates stamping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are PDF files uploaded to a server when using the browser stamper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the current calculator implementation, selected PDF files are loaded and stamped in browser memory via client-side JavaScript (pdf-lib) without uploading file contents to a DiscoveryTechLab server; practical batch size depends on your device memory and browser stability. Users should still follow their organization's security policies and avoid using untrusted devices for confidential material."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download a Bates numbering report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The range calculator provides options to copy results and download CSV or PDF reports. The multi-document index also provides a CSV export for spreadsheet workflows."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="dtl-gh-header">
+    <div class="dtl-gh-header-inner">
+      <a class="dtl-gh-brand" href="https://discoverytechlab.com/" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/logo-header.svg" alt="DiscoveryTechLab" width="252" height="42">
+      </a>
+      <nav class="dtl-gh-nav" aria-label="Tool Navigation">
+        <a href="#batesMainTab_calc" onclick="if(window.switchBatesMainTab){switchBatesMainTab('calc');}">Range Calculator</a>
+        <a href="#batesMainTab_index" onclick="if(window.switchBatesMainTab){switchBatesMainTab('index');}">Multi-Doc Index</a>
+        <a href="#batesMainTab_pdf" onclick="if(window.switchBatesMainTab){switchBatesMainTab('pdf');}">PDF Stamper</a>
+        <a href="#batesGuideStart">Guide &amp; FAQs</a>
+        <a class="primary" href="https://discoverytechlab.com/bates-number-calculator/" target="_blank" rel="noopener noreferrer">Live Tool Page &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dtl-gh-main">
+  <section class="dtl-calc-hero" aria-labelledby="pageHeroTitle">
+    <span class="dtl-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right:6px;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>eDiscovery Production Planning &bull; Bates Numbering Utility</span>
+    <h1 id="pageHeroTitle">Bates Number Calculator</h1>
+    <p style="color:#CBD5E1;font-size:15.5px;line-height:1.6;max-width:860px;margin:0 auto 20px;text-align:center;">Plan Bates numbering ranges (including zero-padding digits, separators, optional suffixes, and next-volume start numbers), build multi-document indexes, generate Excel formulas, or stamp PDF documents directly inside your browser session before production.</p>
+    <div class="dtl-hero-pill-strip"><span class="dtl-hero-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><strong>Client-Side:</strong> Browser-Based PDF Processing</span><span class="dtl-hero-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg><strong>Inclusive Math:</strong> First &amp; Last Page Range Totals</span><span class="dtl-hero-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><strong>Instant Export:</strong> Multi-Doc Index, CSV, Excel &amp; PDF</span></div><div class="dtl-hero-quickbar"><a class="dtl-hero-qbtn" href="#batesMainTab_calc" onclick="if(window.switchBatesMainTab){switchBatesMainTab('calc');}document.getElementById('batesMainTab_calc').scrollIntoView({behavior:'smooth'});return false;">Range Calculator</a><a class="dtl-hero-qbtn" href="#batesMainTab_index" onclick="if(window.switchBatesMainTab){switchBatesMainTab('index');}document.getElementById('batesMainTab_index').scrollIntoView({behavior:'smooth'});return false;">Multi-Doc Index &amp; Excel</a><a class="dtl-hero-qbtn" href="#batesMainTab_pdf" onclick="if(window.switchBatesMainTab){switchBatesMainTab('pdf');}document.getElementById('batesMainTab_pdf').scrollIntoView({behavior:'smooth'});return false;">Stamp PDF Files</a><a class="dtl-hero-qbtn ghost" href="#batesGuideStart" onclick="var g=document.getElementById('batesGuideStart');if(g){g.scrollIntoView({behavior:'smooth'});}return false;">Read Full Guide &darr;</a></div>
+  </section>
+
+<div class="dtl-calc-page-wrapper" style="padding-top:0!important;">
+  <!-- 3-Mode Top Workspace Tabs -->
+  <div class="dtl-main-tabs" role="tablist" aria-label="Bates Tool Workspace">
+    <button type="button" class="dtl-main-tab-btn active" id="batesMainTab_calc" onclick="switchBatesMainTab('calc')">1. Bates Range &amp; Volume Calculator</button>
+    <button type="button" class="dtl-main-tab-btn" id="batesMainTab_index" onclick="switchBatesMainTab('index')">2. Multi-Document Bates Index &amp; Excel</button>
+    <button type="button" class="dtl-main-tab-btn" id="batesMainTab_pdf" onclick="switchBatesMainTab('pdf')">3. Browser PDF Bates Stamper</button>
+  </div>
+
+  <!-- TAB 1: RANGE & VOLUME CALCULATOR -->
+  <div id="batesTabPane_calc">
+    <div class="dtl-calc-container">
+      <div class="dtl-card">
+        <div class="dtl-card-header"><h2 class="dtl-card-title">Bates Production Parameters</h2></div>
+        <p class="dtl-card-desc">Configure your production prefix, separator, optional suffix, zero padding, and range bounds.</p>
+
+        <div class="dtl-mode-toggle" role="group" aria-label="Calculation Mode">
+          <button type="button" class="dtl-mode-btn active" id="btnModeRange" onclick="setBatesMode('range')">Production Range</button>
+          <button type="button" class="dtl-mode-btn" id="btnModeCount" onclick="setBatesMode('count')">Page Count Mode</button>
+        </div>
+
+        <div class="dtl-form-group">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesPrefix">Bates Prefix</label><span class="dtl-badge-info">Letters &amp; Numbers</span></div>
+          <input type="text" class="dtl-input-text" id="batesPrefix" value="ABC" placeholder="e.g., ABC, PLTF, DEF" oninput="this.value = this.value.toUpperCase(); updateBatesLive();">
+        </div>
+
+        <div class="dtl-form-group">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesSeparator">Prefix Separator</label><span class="dtl-badge-info">Standard Format</span></div>
+          <select class="dtl-select" id="batesSeparator" onchange="updateBatesLive();">
+            <option value="-" selected>Hyphen (-)</option>
+            <option value="_">Underscore (_)</option>
+            <option value=".">Period (.)</option>
+            <option value="none">No Separator</option>
+          </select>
+        </div>
+
+        <div class="dtl-form-group">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesPadding">Number Padding (Zero Digits)</label><span class="dtl-badge-info">Non-Truncating</span></div>
+          <select class="dtl-select" id="batesPadding" onchange="updateBatesLive();">
+            <option value="4">4 digits (0001)</option>
+            <option value="5">5 digits (00001)</option>
+            <option value="6" selected>6 digits (000001) - Standard</option>
+            <option value="7">7 digits (0000001)</option>
+            <option value="8">8 digits (00000001)</option>
+            <option value="9">9 digits (000000001)</option>
+            <option value="10">10 digits (0000000001)</option>
+          </select>
+        </div>
+
+        <div class="dtl-form-group">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesSuffix">Optional Suffix (e.g., CONF or EXH)</label><span class="dtl-badge-info">Optional</span></div>
+          <input type="text" class="dtl-input-text" id="batesSuffix" value="" placeholder="Leave blank or enter e.g. CONF" oninput="this.value = this.value.toUpperCase(); updateBatesLive();">
+        </div>
+
+        <div class="dtl-form-group">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesStart">Starting Bates Number</label><span class="dtl-badge-info">Whole Integer</span></div>
+          <input type="number" class="dtl-input-text" id="batesStart" value="1" min="1" step="1" oninput="updateBatesLive();">
+        </div>
+
+        <div class="dtl-form-group" id="grpEndingNumber">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesEnd">Ending Bates Number</label><span class="dtl-badge-info">&ge; Starting Number</span></div>
+          <input type="number" class="dtl-input-text" id="batesEnd" value="1500" min="1" step="1" oninput="updateBatesLive();">
+        </div>
+
+        <div class="dtl-form-group" id="grpPageCount" style="display: none;">
+          <div class="dtl-label-row"><label class="dtl-label" for="batesPageCount">Total Production Page Count</label><span class="dtl-badge-info">Inclusive Count</span></div>
+          <input type="number" class="dtl-input-text" id="batesPageCount" value="1500" min="1" step="1" oninput="updateBatesLive();">
+        </div>
+
+        <div class="dtl-actions-grid">
+          <button type="button" class="dtl-btn-primary" onclick="calculateBatesManual();">Calculate Range</button>
+          <button type="button" class="dtl-btn-secondary" onclick="resetBatesDefaults();">Reset to Defaults</button>
+        </div>
+      </div>
+
+      <div class="dtl-card">
+        <div class="dtl-card-header"><h2 class="dtl-card-title">Production Range &amp; Placement Preview</h2></div>
+        <p class="dtl-card-desc">Live inclusive range totals, next-volume start ID, and visual page stamp placement.</p>
+
+        <div class="dtl-alert dtl-alert-error" id="batesAlertError" role="alert"><span id="batesErrorMsg"></span></div>
+        <div class="dtl-alert dtl-alert-warning" id="batesAlertWarning" role="alert"><span id="batesWarningMsg"></span></div>
+
+        <div class="dtl-preview-box">
+          <div class="dtl-preview-header"><span class="dtl-preview-label">Real-Time Bates Preview</span><span class="dtl-preview-badge">Live Math</span></div>
+          <div class="dtl-preview-item"><span>First Bates Number:</span><span class="dtl-preview-val" id="prevFirst">ABC-000001</span></div>
+          <div class="dtl-preview-item"><span>Last Bates Number:</span><span class="dtl-preview-val" id="prevLast">ABC-001500</span></div>
+          <div class="dtl-preview-item"><span>Next Available Bates:</span><span class="dtl-preview-val highlight" id="prevNext">ABC-001501</span></div>
+        </div>
+
+        <!-- Visual Corner Placement Picker -->
+        <div class="dtl-label-row"><span class="dtl-label">Page Stamp Corner &amp; Confidentiality Preview</span></div>
+        <div class="dtl-pos-grid" role="radiogroup" aria-label="Bates Corner Position">
+          <button type="button" class="dtl-pos-btn" data-pos="top-left" onclick="setBatesStampPos('top-left')">Top Left</button>
+          <button type="button" class="dtl-pos-btn" data-pos="top-center" onclick="setBatesStampPos('top-center')">Top Center</button>
+          <button type="button" class="dtl-pos-btn" data-pos="top-right" onclick="setBatesStampPos('top-right')">Top Right</button>
+          <button type="button" class="dtl-pos-btn" data-pos="bottom-left" onclick="setBatesStampPos('bottom-left')">Bottom Left</button>
+          <button type="button" class="dtl-pos-btn" data-pos="bottom-center" onclick="setBatesStampPos('bottom-center')">Bottom Center</button>
+          <button type="button" class="dtl-pos-btn active" data-pos="bottom-right" onclick="setBatesStampPos('bottom-right')">Bottom Right</button>
+        </div>
+        <div class="dtl-mock-page" aria-hidden="true">
+          <span class="dtl-mock-stamp pos-bottom-right" id="batesMockStampBadge">ABC-000001</span>
+          <span class="dtl-mock-conf pos-bottom-left" id="batesMockConfBadge" style="display:none;">CONFIDENTIAL</span>
+        </div>
+
+        <div class="dtl-kpi-grid">
+          <div class="dtl-kpi-card"><div class="dtl-kpi-title">Total Pages / Bates</div><div class="dtl-kpi-value" id="resTotalPages">1,500</div><div class="dtl-kpi-sub">Document Pages Stamped</div></div>
+          <div class="dtl-kpi-card highlight"><div class="dtl-kpi-title">Next Available Number</div><div class="dtl-kpi-value" id="resNextNum">ABC-001501</div><div class="dtl-kpi-sub">Ready for Volume 2</div></div>
+          <div class="dtl-kpi-card"><div class="dtl-kpi-title">Starting Identifier</div><div class="dtl-kpi-value" id="resStartId">ABC-000001</div><div class="dtl-kpi-sub">First Bates Stamp</div></div>
+          <div class="dtl-kpi-card"><div class="dtl-kpi-title">Ending Identifier</div><div class="dtl-kpi-value" id="resEndId">ABC-001500</div><div class="dtl-kpi-sub">Final Bates Stamp</div></div>
+        </div>
+
+        <div class="dtl-summary-table-wrap">
+          <table class="dtl-summary-table">
+            <tbody>
+              <tr><td class="col-prop">Bates Prefix</td><td class="col-val" id="tblPrefix">ABC</td></tr>
+              <tr><td class="col-prop">Prefix Separator</td><td class="col-val" id="tblSeparator">Hyphen (-)</td></tr>
+              <tr><td class="col-prop">Zero Padding</td><td class="col-val" id="tblPadding">6 Digits</td></tr>
+              <tr><td class="col-prop">Numeric Range</td><td class="col-val" id="tblNumRange">1 to 1500</td></tr>
+              <tr><td class="col-prop">Complete Range</td><td class="col-val" id="tblRange">ABC-000001 TO ABC-001500</td></tr>
+              <tr><td class="col-prop">Total Page Count</td><td class="col-val" id="tblTotalCount">1,500 Pages</td></tr>
+              <tr><td class="col-prop">Next Available Identifier</td><td class="col-val" id="tblNextId">ABC-001501</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dtl-actions-grid">
+          <button type="button" class="dtl-btn-export" onclick="copyBatesProductionSummary();">Copy Results</button>
+          <button type="button" class="dtl-btn-export" onclick="downloadBatesCSV();">Download CSV</button>
+        </div>
+        <div style="margin-top: 12px;">
+          <button type="button" class="dtl-btn-export" style="width: 100%;" onclick="printBatesReport();">Download PDF Report / Print</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MULTI-DOCUMENT BATES INDEX & EXCEL PLANNER -->
+  <div id="batesTabPane_index" style="display:none;">
+    <div class="dtl-card" style="margin-bottom:32px;">
+      <div class="dtl-card-header"><h2 class="dtl-card-title">Multi-Document Bates Index &amp; Excel Formula Generator</h2></div>
+      <p class="dtl-card-desc">Add exhibits, contracts, or optional slip-sheet entries where permitted by the applicable production protocol to assign continuous BEGBATES and ENDBATES ranges starting from your Tab 1 parameters.</p>
+
+      <div class="dtl-kpi-grid dtl-kpi-grid-3">
+        <div class="dtl-kpi-card"><div class="dtl-kpi-title">Total Documents</div><div class="dtl-kpi-value" id="idxTotalDocs">3</div></div>
+        <div class="dtl-kpi-card"><div class="dtl-kpi-title">Total Stamped Pages</div><div class="dtl-kpi-value" id="idxTotalPages">43</div></div>
+        <div class="dtl-kpi-card highlight"><div class="dtl-kpi-title">Next Volume Start</div><div class="dtl-kpi-value" id="idxNextBates">ABC-000044</div></div>
+      </div>
+
+      <div class="dtl-index-table-wrap">
+        <table class="dtl-index-table">
+          <thead><tr><th>#</th><th>Document / Exhibit Name</th><th>Pages</th><th>Beg Bates</th><th>End Bates</th><th>Slip-Sheet</th><th>Action</th></tr></thead>
+          <tbody id="batesIndexTbody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;">
+        <input type="text" class="dtl-input-text" id="newDocName" style="flex:2 1 200px;" placeholder="Document name (e.g., Exhibit D - Invoice)">
+        <input type="number" class="dtl-input-text" id="newDocPages" style="flex:1 1 90px;max-width:120px;" value="5" min="1" placeholder="Pages">
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="newDocSlip"> Slip-Sheet</label>
+        <button type="button" class="dtl-btn-primary" onclick="addBatesDocRow();">Add Row</button>
+      </div>
+
+      <details style="margin-bottom:18px;background:#F8FAFC;padding:12px 16px;border-radius:10px;border:1px solid #E2E8F0;">
+        <summary style="cursor:pointer;font-weight:600;color:#0B2545;">Bulk Import Multiple Documents (Paste List)</summary>
+        <textarea id="bulkDocInput" rows="4" class="dtl-input-text" style="margin-top:10px;" placeholder="Exhibit A, 12&#10;Master Agreement.pdf, 34&#10;Privileged Email Slip-Sheet, 1"></textarea>
+        <button type="button" class="dtl-btn-secondary" style="margin-top:8px;" onclick="parseBulkBatesDocs();">Replace Table With Pasted List</button>
+      </details>
+
+      <div style="background:#0f172a;color:#e2e8f0;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <div><div style="font-size:11px;color:#38bdf8;font-weight:700;">EXCEL FORMULA FOR YOUR CURRENT SETTINGS</div><code id="excelFormulaPreview" style="font-size:14px;color:#38ef7d;">="ABC-"&amp;TEXT(ROW(A1),"000000")</code></div>
+        <button type="button" class="dtl-btn-secondary" onclick="copyExcelBatesFormula();">Copy Excel Formula</button>
+      </div>
+
+      <button type="button" class="dtl-btn-primary" style="width:100%;" onclick="downloadDocumentIndexCSV();">Download Document-Level Bates Index (CSV for Excel / Relativity)</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: BROWSER-LOCAL PDF BATES STAMPER -->
+  <div id="batesTabPane_pdf" style="display:none;">
+    <div class="dtl-card" style="margin-bottom:32px;">
+      <div class="dtl-card-header"><h2 class="dtl-card-title">Browser PDF Bates Stamper</h2></div>
+      <p class="dtl-card-desc">Apply sequential Bates numbers to one or more PDF files locally in your browser without transmitting document contents to DiscoveryTechLab servers during the stamping operation. Processing capacity may depend on device memory and browser limitations.</p>
+
+      <div id="pdfSyncSummary" style="background:#F8FAFC;border:1px solid #CBD5E1;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:600;color:#0A4E6B;margin-bottom:16px;">Starting at ABC-000001 | Padding: 6 digits | Position: bottom-right</div>
+
+      <div class="dtl-dropzone" onclick="document.getElementById('batesPdfFileInput').click();" ondragover="event.preventDefault();" ondrop="event.preventDefault(); handleBatesPdfFiles(event.dataTransfer.files);">
+        <strong style="font-size:15px;color:#0B2545;">Drop PDF Files Here or Click to Select</strong>
+        <div style="font-size:13px;color:#475569;margin-top:4px;">Select one or multiple PDFs. Numbering flows continuously in listed order.</div>
+        <input type="file" id="batesPdfFileInput" accept="application/pdf" multiple style="display:none;" onchange="handleBatesPdfFiles(this.files);">
+      </div>
+
+      <div id="pdfQueueList" style="margin-bottom:18px;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px;">
+        <div>
+          <label class="dtl-label" for="pdfFontSize">Stamp Font Size</label>
+          <select class="dtl-select" id="pdfFontSize"><option value="8">8 pt</option><option value="9">9 pt</option><option value="10" selected>10 pt (Standard)</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option></select>
+        </div>
+        <div>
+          <label class="dtl-label" for="pdfMargin">Corner Margin</label>
+          <select class="dtl-select" id="pdfMargin"><option value="16">16 pt (Tight)</option><option value="22" selected>22 pt (0.3 in)</option><option value="30">30 pt (Wide)</option></select>
+        </div>
+        <div>
+          <label class="dtl-label" for="batesConfLegend">Opposite-Corner Legend</label>
+          <select class="dtl-select" id="batesConfLegend" onchange="updateCornerPreview();"><option value="" selected>None</option><option value="CONFIDENTIAL">CONFIDENTIAL</option><option value="ATTORNEYS' EYES ONLY">ATTORNEYS' EYES ONLY</option><option value="PRIVILEGED">PRIVILEGED</option></select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <label style="font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:10px;width:100%;box-sizing:border-box;cursor:pointer;"><input type="checkbox" id="pdfSkipFirst" onchange="renderPdfQueueList();"> Skip Page 1 of First PDF</label>
+        </div>
+      </div>
+
+      <div id="pdfStampStatus" style="font-size:13px;color:#0F766E;font-weight:600;margin-bottom:12px;"></div>
+
+      <div class="dtl-actions-grid dtl-actions-grid-3">
+        <button type="button" class="dtl-btn-primary" id="btnStampSeparate" onclick="stampAndDownloadPdfs(false);">Stamp &amp; Download Individual PDFs</button>
+        <button type="button" class="dtl-btn-export" id="btnStampMerge" onclick="stampAndDownloadPdfs(true);">Stamp &amp; Merge Into One PDF</button>
+        <button type="button" class="dtl-btn-secondary" onclick="clearBatesPdfQueue();">Clear Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Executive PDF Report Area (Promoted cleanly to <body> for single-page printing) -->
+  <div id="dtlPrintReportArea" style="display:none;">
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;color:#0F172A;line-height:1.45;">
+      <!-- Header -->
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2.5px solid #0A4E6B;margin-bottom:16px;">
+        <div>
+          <img src="assets/images/logo-header.svg" alt="DiscoveryTechLab" style="height:36px;width:auto;display:block;margin-bottom:4px;" loading="eager">
+          <div style="font-size:11.5px;color:#475569;font-weight:600;">Legal Technology, eDiscovery Research &amp; Browser-Local Utilities</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="display:inline-block;background:#0B2545;color:#FFFFFF;font-size:10.5px;font-weight:700;letter-spacing:0.06em;padding:4px 10px;border-radius:6px;margin-bottom:5px;">BATES PRODUCTION SUMMARY</div>
+          <div style="font-size:11.5px;color:#334155;"><strong>Generated:</strong> <span id="rptDate"></span></div>
+          <div style="font-size:11px;color:#0A4E6B;font-weight:600;">https://discoverytechlab.com/bates-number-calculator/</div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Highlights -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;break-inside:avoid;">
+        <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:3px;">Starting Bates ID</div>
+          <div style="font-size:14px;font-weight:800;color:#0B2545;font-family:monospace;" id="rptStartBates">ABC-000001</div>
+        </div>
+        <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:3px;">Ending Bates ID</div>
+          <div style="font-size:14px;font-weight:800;color:#0B2545;font-family:monospace;" id="rptEndBates">ABC-001500</div>
+        </div>
+        <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#475569;margin-bottom:3px;">Total Stamped Pages</div>
+          <div style="font-size:14px;font-weight:800;color:#0A4E6B;" id="rptTotalPages">1,500 Pages</div>
+        </div>
+        <div style="background:#F0FDFA;border:1.5px solid #0B7D79;border-radius:8px;padding:10px 12px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#115E59;margin-bottom:3px;">Next Volume Start</div>
+          <div style="font-size:14px;font-weight:800;color:#115E59;font-family:monospace;" id="rptNextBates">ABC-001501</div>
+        </div>
+      </div>
+
+      <!-- Detailed Specifications Table -->
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:14px;border:1px solid #CBD5E1;break-inside:avoid;">
+        <thead>
+          <tr style="background:#0B2545;color:#FFFFFF;text-align:left;">
+            <th style="padding:8px 12px;width:42%;">Production Specification</th>
+            <th style="padding:8px 12px;text-align:right;">Configured Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;color:#334155;font-weight:600;">Bates Prefix &amp; Optional Suffix</td><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;text-align:right;font-family:monospace;font-weight:700;"><span id="rptPrefix">ABC</span> &nbsp;|&nbsp; Suffix: <span id="rptSuffix">None</span></td></tr>
+          <tr style="background:#F8FAFC;"><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;color:#334155;font-weight:600;">Separator &amp; Zero Padding</td><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;text-align:right;font-weight:600;"><span id="rptSeparator">Hyphen (-)</span> &nbsp;|&nbsp; <span id="rptPadding">6 Digits</span></td></tr>
+          <tr><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;color:#334155;font-weight:600;">Target Page Placement</td><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;text-align:right;font-weight:600;" id="rptStampPos">Bottom Right</td></tr>
+          <tr style="background:#F8FAFC;"><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;color:#334155;font-weight:600;">Sequential Numeric Bounds</td><td style="padding:7px 12px;border-bottom:1px solid #E2E8F0;text-align:right;font-family:monospace;"><span id="rptStartNum">1</span> to <span id="rptEndNum">1500</span> (Next Integer: <span id="rptNextNum">1501</span>)</td></tr>
+          <tr style="background:#F0FDF4;"><td style="padding:8px 12px;border-bottom:1px solid #CBD5E1;color:#065F46;font-weight:700;">Complete Bates Production Range</td><td style="padding:8px 12px;border-bottom:1px solid #CBD5E1;text-align:right;font-family:monospace;font-weight:800;color:#065F46;" id="rptCompleteRange">ABC-000001 TO ABC-001500</td></tr>
+          <tr style="background:#EFF6FF;"><td style="padding:8px 12px;color:#0A4E6B;font-weight:700;">Next Available Volume Identifier</td><td style="padding:8px 12px;text-align:right;font-family:monospace;font-weight:800;color:#0A4E6B;" id="rptNextBates2">ABC-001501</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Excel Formula Helper -->
+      <div style="background:#0F172A;color:#E2E8F0;padding:10px 14px;border-radius:8px;margin-bottom:14px;break-inside:avoid;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;color:#38BDF8;margin-bottom:3px;">EXCEL LOG FORMULA FOR THIS BATCH</div>
+        <code id="rptExcelFormula" style="font-family:monospace;font-size:12.5px;color:#38EF7D;">="ABC-"&amp;TEXT(ROW(A1),"000000")</code>
+      </div>
+
+      <!-- About DiscoveryTechLab & Scope Footer -->
+      <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-left:4px solid #0A4E6B;border-radius:8px;padding:12px 14px;font-size:11.5px;color:#334155;break-inside:avoid;">
+        <div style="font-weight:700;color:#0B2545;margin-bottom:4px;">About DiscoveryTechLab</div>
+        <p style="margin:0 0 6px;">DiscoveryTechLab is an independent legal technology publication offering legal technology research, digital forensics guidance, and browser-based eDiscovery utilities designed to process calculation and PDF inputs within your local browser session.</p>
+        <div style="font-size:11px;color:#475569;margin-bottom:6px;">
+          <strong>Website:</strong> https://discoverytechlab.com/ &nbsp;|&nbsp; <strong>Tool:</strong> https://discoverytechlab.com/bates-number-calculator/ &nbsp;|&nbsp; <strong>Contact:</strong> info@discoverytechlab.com
+        </div>
+        <div style="font-size:10.5px;color:#475569;border-top:1px solid #E2E8F0;padding-top:6px;">
+          <strong>Verification Scope:</strong> Calculations apply inclusive arithmetic (Total Pages = End - Start + 1) with non-truncating zero padding. Always confirm prefixes, padding lengths, and confidentiality legends against your matter ESI protocol prior to document production.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dtl-toast" id="dtlToast" role="status" aria-live="polite"></div>
+</div>
+
+    <section class="dtl-content-section" aria-label="Bates Numbering Guide">
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2" id="batesGuideStart">Bates Numbering: How to Calculate, Organize, and Stamp PDF Documents</h2></div>
+<p>When a legal team handles hundreds or thousands of pages, finding one particular document can become difficult. A contract, email attachment, invoice, or scanned record may be part of a much larger production. Without a consistent identification system, referencing individual pages takes time and creates room for confusion.</p><p>Bates numbering solves this problem by assigning a unique sequential identifier to each page in a document production. Instead of referring to a page by its position inside a PDF, legal professionals can use a specific Bates number to identify it.</p><p>For example, a production might use identifiers such as ACME-000001, ACME-000002, and ACME-000003. The prefix identifies the production, while the number identifies the page within that sequence.</p><p>However, accurate Bates numbering involves more than adding numbers to PDFs. The starting number, ending number, page count, prefix, zero padding, document order, and next-volume sequence all need to be considered.</p><p>This guide explains how Bates numbering works, how to calculate a correct range, how to organize multiple documents, and how to apply Bates stamps to PDF files. It also explains how the free <a href="https://discoverytechlab.com/bates-number-calculator/" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">DiscoveryTechLab Bates Number Calculator</a> can help with these tasks.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">What Is Bates Numbering?</h2></div>
+<p>Bates numbering is a document identification method used to assign sequential numbers to pages in a collection of records. It is commonly used in litigation, electronic discovery, investigations, regulatory matters, and legal document production.</p><p>A typical Bates identifier contains a prefix and a numerical sequence.</p><p>For example:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">ACME-000001<br>ACME-000002<br>ACME-000003<br>ACME-000004</div><p>In this example, ACME is the prefix, the hyphen is the separator, and the six-digit number is the sequential identifier.</p><p>The prefix can identify a producing party, client, case, or document collection. The numerical portion helps distinguish one page from another.</p><p>A Bates identifier is different from an ordinary PDF page number. PDF page numbers usually restart when a new document begins. Bates numbers can continue across an entire production, allowing reviewers to identify pages consistently even when several files are involved.</p><p>The practice is named after Edwin G. Bates, who was granted <a href="https://patents.google.com/patent/US484391A/en" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">U.S. Patent No. 484,391 &ndash; Consecutive-Numbering Machine</a>, issued October 18, 1892 (assigned to the Bates Manufacturing Company) and originally built for mechanical office stamping.</p><div class="dtl-svg-card">
+  <svg viewBox="0 0 780 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bates Number Anatomy Diagram showing Prefix ACME, Separator hyphen, Six-Digit Sequence 000001, and Optional Suffix CONF">
+    <rect x="4" y="4" width="772" height="187" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="390" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0B2545">ANATOMY OF A STANDARD BATES IDENTIFIER</text>
+    <!-- Prefix -->
+    <rect x="46" y="56" width="145" height="58" rx="10" fill="#0B2545"/>
+    <text x="118.5" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="24" font-weight="700" fill="#FFFFFF">ACME</text>
+    <text x="118.5" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">1. Prefix</text>
+    <text x="118.5" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Party / Client / Collection</text>
+    <!-- Sep -->
+    <rect x="206" y="56" width="52" height="58" rx="10" fill="#E0F2FE" stroke="#0A4E6B" stroke-width="1.5"/>
+    <text x="232" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="26" font-weight="700" fill="#0A4E6B">-</text>
+    <text x="232" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0A4E6B">2. Sep</text>
+    <text x="232" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Hyphen / _</text>
+    <!-- Sequence -->
+    <rect x="274" y="56" width="240" height="58" rx="10" fill="#0B7D79"/>
+    <text x="394" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="24" font-weight="700" fill="#FFFFFF">000001</text>
+    <text x="394" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B7D79">3. Zero-Padded Sequence</text>
+    <text x="394" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Consistent Width (6–8 Digits)</text>
+    <!-- Sep 2 + Suffix -->
+    <rect x="530" y="56" width="204" height="58" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="632" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="22" font-weight="700" fill="#92400E">-CONF</text>
+    <text x="632" y="138" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400E">4. Optional Suffix</text>
+    <text x="632" y="156" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">If Required by Protocol</text>
+  </svg>
+  <div class="dtl-svg-caption">Visual breakdown of a zero-padded Bates identifier vs. file-level PDF page numbering</div>
+</div>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Why Do Legal Teams Use Bates Numbers?</h2></div>
+<p>Legal document productions can contain emails, spreadsheets, contracts, reports, photographs, scanned records, and other electronic files. A clear identification system helps everyone refer to the same material.</p><p>Bates numbering is useful for several reasons.</p><div class="dtl-art-grid-3"><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg></span><span>Document identification</span></div><p>Each stamped page receives an identifier that can be used in correspondence, review notes, and legal references.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span>Production organization</span></div><p>Multiple documents can follow one continuous numbering sequence instead of restarting at page one for every file.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/></svg></span><span>Evidence referencing</span></div><p>Legal teams can identify specific pages when preparing depositions, motions, exhibits, or other case materials.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Review management</span></div><p>Reviewers can record notes and document references without relying only on filenames.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Production tracking</span></div><p>A consistent numbering range makes it easier to check which pages belong to a particular production batch.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Quality control</span></div><p>Reviewing the first and last numbers, page counts, and document-level ranges can help identify numbering mistakes before production.</p></div></div><p>The exact numbering requirements should always be checked against the applicable discovery agreement, ESI protocol, court rules, or production instructions.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Calculate a Bates Number Range</h2></div>
+<p>The most important part of Bates range calculation is understanding inclusive counting.</p><p>The first page receives a number, and the last page also receives a number. Both are included in the total.</p><div class="dtl-art-grid-2"><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge">+1</span><span>Inclusive Page Count</span></div><p>The formula is:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;margin-bottom:8px;"><strong>Total Pages = Ending Number - Starting Number + 1</strong></div><p>For example, assume a document production starts at 1001 and ends at 1250. Calculation: <code>1250 - 1001 + 1 = 250 pages</code>. The production therefore contains 250 Bates-numbered pages.</p></div><div class="dtl-info-card"><div class="dtl-info-card-top"><span class="dtl-info-card-badge">-1</span><span>Ending Bates from Pages</span></div><p>If you already know the starting number and total page count, use this formula:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;margin-bottom:8px;"><strong>Ending Number = Starting Number + Total Pages - 1</strong></div><p>For example: Starting Number: 1001 / Total Pages: 250 &rarr; <code>1001 + 250 - 1 = 1250</code>. The resulting Bates range is ABC-001001 through ABC-001250, assuming a six-digit format.</p></div></div><div class="dtl-svg-card">
+  <svg viewBox="0 0 780 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inclusive Bates Range Diagram from 1001 to 1250 equaling 250 pages with the +1 rule">
+    <rect x="4" y="4" width="772" height="172" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="390" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0B2545">INCLUSIVE COUNTING RULE: BOTH FIRST AND LAST PAGES ARE STAMPED</text>
+    <line x1="85" y1="88" x2="625" y2="88" stroke="#0A4E6B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="85" cy="88" r="14" fill="#0B2545"/>
+    <text x="85" y="93" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">1st</text>
+    <text x="85" y="122" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0B2545">ABC-001001</text>
+    <circle cx="520" cy="88" r="14" fill="#0B7D79"/>
+    <text x="520" y="93" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Last</text>
+    <text x="520" y="122" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0B7D79">ABC-001250</text>
+    <rect x="215" y="54" width="190" height="28" rx="14" fill="#CCFBF1" stroke="#0B7D79" stroke-width="1.2"/>
+    <text x="310" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#115E59">1250 - 1001 + 1 = 250 Pages</text>
+    <!-- Next Vol -->
+    <line x1="538" y1="88" x2="645" y2="88" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <circle cx="670" cy="88" r="14" fill="#EFF6FF" stroke="#0A4E6B" stroke-width="2"/>
+    <text x="670" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0A4E6B">+1</text>
+    <text x="670" y="122" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0A4E6B">ABC-001251</text>
+    <text x="670" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Next Available</text>
+  </svg>
+</div>
+<h3>Why Is the Plus-One Rule Important?</h3>
+<p>A common calculation mistake is subtracting the starting number from the ending number without adding one.</p><p>For example, the range 000001 through 001500 contains 1,500 numbers, not 1,499.</p><p>This happens because both endpoints are part of the range.</p><p>Whenever you calculate a Bates range, check that:</p><ul style="margin:0 0 18px;padding-left:22px;color:#475569;font-size:15px;line-height:1.7;"><li style="margin-bottom:6px;">The starting number is included.</li><li style="margin-bottom:6px;">The ending number is included.</li><li style="margin-bottom:6px;">The calculated page count matches the actual production.</li><li style="margin-bottom:6px;">The next available number is one greater than the ending number.</li></ul>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Calculate Bates Numbers for Multiple PDF Documents</h2></div>
+<p>A production may contain several PDF files that need to follow one continuous sequence.</p><p>Consider this example:</p><div class="dtl-svg-card">
+  <svg viewBox="0 0 780 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Continuous Bates Range across 3 PDFs totaling 110 pages ending at 001110 with next number 001111">
+    <rect x="4" y="4" width="772" height="162" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="24" y="34" width="166" height="96" rx="10" fill="#F8FAFC" stroke="#0A4E6B" stroke-width="1.5"/>
+    <text x="107" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">Document 1 (35 pp)</text>
+    <text x="107" y="84" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0B7D79">001001 – 001035</text>
+    <text x="107" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Starts at 1001</text>
+    <polygon points="198,82 212,82 206,76 216,83 206,90 212,84 198,84" fill="#0A4E6B"/>
+    <rect x="222" y="34" width="166" height="96" rx="10" fill="#F8FAFC" stroke="#0A4E6B" stroke-width="1.5"/>
+    <text x="305" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">Document 2 (50 pp)</text>
+    <text x="305" y="84" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0B7D79">001036 – 001085</text>
+    <text x="305" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Continues +1 (1036)</text>
+    <polygon points="396,82 410,82 404,76 414,83 404,90 410,84 396,84" fill="#0A4E6B"/>
+    <rect x="420" y="34" width="166" height="96" rx="10" fill="#F8FAFC" stroke="#0A4E6B" stroke-width="1.5"/>
+    <text x="503" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">Document 3 (25 pp)</text>
+    <text x="503" y="84" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0B7D79">001086 – 001110</text>
+    <text x="503" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">110 Pages Total</text>
+    <polygon points="594,82 608,82 602,76 612,83 602,90 608,84 594,84" fill="#0B7D79"/>
+    <rect x="618" y="34" width="138" height="96" rx="10" fill="#F0FDFA" stroke="#0B7D79" stroke-width="2"/>
+    <text x="687" y="64" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#115E59">NEXT VOLUME</text>
+    <text x="687" y="92" text-anchor="middle" font-family="Courier New, monospace" font-size="16" font-weight="700" fill="#0B2545">001111</text>
+    <text x="687" y="114" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Zero Gaps</text>
+  </svg>
+</div><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">Document 1: 35 pages<br>Document 2: 50 pages<br>Document 3: 25 pages</div><p>Starting number: 1001</p><p>The ranges are:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">Document 1: 001001 to 001035<br>Document 2: 001036 to 001085<br>Document 3: 001086 to 001110</div><p>The total production contains 110 pages.</p><p>The next available Bates number is 001111.</p><p>This document-by-document approach helps maintain a continuous sequence and makes it easier to prepare a production index.</p><p>Before stamping the files, confirm their intended order and actual page counts. If a PDF contains an unexpected blank page, inserted page, or attachment, the final range may change.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Choose a Bates Number Prefix</h2></div>
+<p>A prefix helps identify the source or category of a document production.</p><p>Common examples include:</p><div class="dtl-prefix-chips"><div class="dtl-prefix-chip"><code>PLTF</code>for a plaintiff production.</div><div class="dtl-prefix-chip"><code>DEF</code>for a defendant production.</div><div class="dtl-prefix-chip"><code>ACME</code>for a company or client.</div><div class="dtl-prefix-chip"><code>EXH</code>for an exhibit collection.</div><div class="dtl-prefix-chip"><code>USDOJ</code>for a government-related collection.</div></div><p>These are examples only. The appropriate prefix should follow the naming convention agreed upon for the matter.</p><p>A consistent prefix makes it easier to distinguish different productions. For example, a plaintiff&#x27;s production and a defendant&#x27;s production may use separate prefixes so their records are not confused.</p><p>Avoid changing the prefix in the middle of a production unless the agreed protocol requires it.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Separators, Suffixes, and Number Padding</h2></div>
+<p>A Bates number can use different formatting options.</p>
+<h3>Separator</h3>
+<p>A separator divides the prefix from the numerical sequence.</p><p>Examples:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">ACME-000001<br>ACME_000001<br>ACME000001</div><p>A hyphen or underscore can make identifiers easier to read. Follow the required production format rather than choosing a separator based only on appearance.</p>
+<h3>Zero Padding</h3>
+<p>Zero padding adds leading zeros so that every identifier has a consistent number of digits.</p><p>For example:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">Without padding:<br>ACME-1<br>ACME-2<br>ACME-10<br><br>With six-digit padding:<br>ACME-000001<br>ACME-000002<br>ACME-000010</div><p>Fixed-width numbering can make document sorting more predictable in spreadsheets and review systems.</p><p>The selected width should be large enough for the expected production volume. If a sequence exceeds the selected width, confirm the required format before continuing. Do not truncate digits or silently change an established numbering convention.</p>
+<h3>Optional Suffix</h3>
+<p>Some productions use a suffix to identify a particular document status or category.</p><p>For example:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">ACME-000001-CONF<br>ACME-000002-CONF</div><p>A suffix such as CONF should only be used when permitted by the applicable confidentiality designation or production protocol. A Bates identifier should not be treated as a substitute for the formal confidentiality or privilege review process.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Generate Bates Numbers in Microsoft Excel</h2></div>
+<p>Microsoft Excel can help create a Bates numbering list or check a production sequence.</p><p>For a prefix of ABC-, six-digit padding, and a sequence starting at 1, use:</p><pre style="background:#0F172A;color:#38EF7D;padding:12px 16px;border-radius:8px;overflow-x:auto;font-family:'Courier New',monospace;font-size:13.5px;margin:0 0 16px;">=&quot;ABC-&quot;&amp;TEXT(ROW(A1),&quot;000000&quot;)</pre><p>The first result is:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">ABC-000001</div><p>When the formula is copied down, the number increases for each row.</p><p>To continue from number 1501, use:</p><pre style="background:#0F172A;color:#38EF7D;padding:12px 16px;border-radius:8px;overflow-x:auto;font-family:'Courier New',monospace;font-size:13.5px;margin:0 0 16px;">=&quot;ABC-&quot;&amp;TEXT(1500+ROW(A1),&quot;000000&quot;)</pre><p>The first result will be:</p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">ABC-001501</div><p>You can change the prefix and padding format to match your production requirements.</p><p>Excel is useful for preparing a numbering schedule and document index. However, generating a list of Bates identifiers does not automatically stamp those identifiers onto PDF pages. A separate PDF stamping process is needed for that task.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Add Bates Numbers to PDF Files</h2></div>
+<p>PDF Bates stamping applies a sequential identifier to each selected PDF page.</p><p>A typical process includes the following steps:</p><div class="dtl-steps-9"><div class="dtl-step-mini"><span class="dtl-step-dot">1</span><span>Select the PDF files that need to be numbered.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">2</span><span>Confirm the document order.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">3</span><span>Choose the starting Bates number.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">4</span><span>Enter the required prefix and separator.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">5</span><span>Select the number of digits.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">6</span><span>Choose the page placement.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">7</span><span>Set the required font size and margins.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">8</span><span>Apply the numbering.</span></div><div class="dtl-step-mini"><span class="dtl-step-dot">9</span><span>Review the stamped PDFs.</span></div></div><p>The stamp should be readable and should not cover signatures, dates, text, tables, or other important information.</p><p>Common placement options include:</p><ul style="margin:0 0 18px;padding-left:22px;color:#475569;font-size:15px;line-height:1.7;"><li style="margin-bottom:6px;">Top left</li><li style="margin-bottom:6px;">Top center</li><li style="margin-bottom:6px;">Top right</li><li style="margin-bottom:6px;">Bottom left</li><li style="margin-bottom:6px;">Bottom center</li><li style="margin-bottom:6px;">Bottom right</li></ul><div class="dtl-svg-card">
+  <svg viewBox="0 0 780 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PDF Page Placement Guide showing Top Left, Top Center, Top Right, Bottom Left, Bottom Center, and Bottom Right stamp zones with clear margins">
+    <rect x="4" y="4" width="772" height="207" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="130" y="20" width="520" height="175" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <!-- Margin guide -->
+    <rect x="148" y="36" width="484" height="143" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+    <!-- Placeholder document text -->
+    <line x1="185" y1="92" x2="540" y2="92" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+    <line x1="185" y1="110" x2="595" y2="110" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+    <line x1="185" y1="128" x2="480" y2="128" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+    <!-- Top corners -->
+    <rect x="155" y="43" width="110" height="22" rx="5" fill="#E2E8F0"/><text x="210" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Top Left</text>
+    <rect x="335" y="43" width="110" height="22" rx="5" fill="#E2E8F0"/><text x="390" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Top Center</text>
+    <rect x="515" y="43" width="110" height="22" rx="5" fill="#E2E8F0"/><text x="570" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Top Right</text>
+    <!-- Bottom corners -->
+    <rect x="155" y="149" width="126" height="24" rx="5" fill="#FFFBEB" stroke="#D97706"/><text x="218" y="165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">Bottom Left (Legend)</text>
+    <rect x="335" y="149" width="110" height="24" rx="5" fill="#E2E8F0"/><text x="390" y="165" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Bottom Center</text>
+    <rect x="505" y="149" width="120" height="24" rx="5" fill="#0B2545"/><text x="565" y="165" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="700" fill="#38EF7D">ACME-000001</text>
+  </svg>
+  <div class="dtl-svg-caption">Common corner stamp zones inside printable margins; bottom-right is frequently used for Bates IDs alongside opposite-corner legends</div>
+</div><p>The bottom-right corner is a common choice, but there is no single placement that applies to every production. Follow the relevant ESI protocol and check how the stamp appears on both scanned and digitally generated documents.</p><p>For confidential productions, a separate confidentiality legend may be required. Confirm the wording and placement before applying it.</p><p><strong>Desktop Software Note:</strong> According to <a href="https://helpx.adobe.com/acrobat/desktop/edit-documents/apply-bates-numbering/add-bates.html" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Adobe Acrobat Pro documentation</a>, Bates numbering is typically accessed under <em>Edit &gt; More &gt; Bates numbering &gt; Add</em> (modern interface) or <em>Tools &gt; Edit PDF &gt; More &gt; Bates Numbering &gt; Add</em> (classic interface), and is available in Pro rather than Acrobat Reader. In <a href="https://www.foxit.com/resource-hub/user-guide/foxit-pdf-editor-for-windows/bates-numbering-pro-only/" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Foxit PDF Editor Pro documentation</a>, look under <em>Organize &gt; Bates Numbering &gt; Add</em> (or <em>Organize &gt; Page Marks &gt; Bates Numbering &gt; Add</em>). Menu paths, labels, and tier availability may vary by software version.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">How to Use the DiscoveryTechLab Bates Number Calculator</h2></div>
+<p>The DiscoveryTechLab Bates Number Calculator brings together three functions for planning Bates ranges, preparing multi-document indexes, and stamping PDF files.</p><p>It is designed to help users complete common Bates numbering tasks without switching between several separate utilities.</p>
+<h3>1. Bates Range and Volume Calculator</h3>
+<p>The range calculator helps determine the first and last identifiers in a production.</p><p>You can configure:</p><ul style="margin:0 0 18px;padding-left:22px;color:#475569;font-size:15px;line-height:1.7;"><li style="margin-bottom:6px;">Bates prefix.</li><li style="margin-bottom:6px;">Prefix separator.</li><li style="margin-bottom:6px;">Zero-padding length.</li><li style="margin-bottom:6px;">Optional suffix.</li><li style="margin-bottom:6px;">Starting Bates number.</li><li style="margin-bottom:6px;">Ending Bates number.</li><li style="margin-bottom:6px;">Total production page count.</li></ul><p>After entering the required values, calculate the range and review the results.</p><p>The calculator provides a range preview, inclusive page total, and next available Bates number. You can also copy the results or download a CSV or PDF report.</p><p>This is useful when preparing a production range or checking where the next document volume should begin.</p>
+<h3>2. Multi-Document Bates Index and Excel Formula Generator</h3>
+<p>When a production contains several documents, a single overall page count may not be enough. A document-level index helps track the range assigned to each file or exhibit.</p><p>The multi-document function lets you add document names and page counts to a list. It calculates the beginning and ending Bates ranges for the individual entries while maintaining the sequence.</p><p>You can also use bulk import to add multiple document entries.</p><p>The tool provides an Excel formula based on the current numbering settings. You can copy the formula and download a document-level Bates index in CSV format for use in spreadsheet and document-review workflows.</p><p>This can be particularly helpful when organizing exhibits, contracts, or other production documents.</p>
+<h3>3. Browser PDF Bates Stamper</h3>
+<p>The Browser PDF Bates Stamper applies sequential identifiers directly to selected PDF files.</p><p>You can select one or multiple PDFs and configure the numbering options before stamping.</p><p>Available settings include:</p><ul style="margin:0 0 18px;padding-left:22px;color:#475569;font-size:15px;line-height:1.7;"><li style="margin-bottom:6px;">Starting Bates identifier.</li><li style="margin-bottom:6px;">Number padding.</li><li style="margin-bottom:6px;">Stamp font size.</li><li style="margin-bottom:6px;">Corner margin.</li><li style="margin-bottom:6px;">Opposite-corner legend.</li><li style="margin-bottom:6px;">Option to skip the first page of the first PDF.</li></ul><p>Numbering continues in the listed file order. Depending on the selected output, you can download individual stamped PDFs or merge the stamped documents into one PDF.</p><p>In the current implementation, selected PDF files are read and stamped in browser memory via client-side JavaScript (<code>pdf-lib</code>) without transmitting document contents to a DiscoveryTechLab server. Processing capacity may depend on device memory and browser limitations, and users should still follow their organization&#x27;s information-security and document-handling policies.</p><p>You can access the calculator here:</p><p><a href="https://discoverytechlab.com/bates-number-calculator/" style="color:#0A4E6B;font-weight:700;text-decoration:underline;">https://discoverytechlab.com/bates-number-calculator/</a></p>
+<div class="dtl-practical-card"><h2>A Practical Example: Preparing a Multi-Volume Production</h2>
+<div style="font-size:15px;line-height:1.7;color:#1E293B;"><p>Imagine a legal team needs to prepare a production containing 2,350 pages.</p><p>The first volume contains 1,500 pages.</p><p>The second volume contains the remaining 850 pages.</p><p>The production uses:</p><div class="dtl-svg-card" style="margin:14px 0;">
+  <svg viewBox="0 0 740 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Volume Bates Production diagram: Volume 1 ACME-000001 to ACME-001500 and Volume 2 ACME-001501 to ACME-002350">
+    <rect x="4" y="4" width="732" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="20" y="22" width="215" height="92" rx="10" fill="#EFF6FF" stroke="#0A4E6B" stroke-width="1.5"/>
+    <text x="127.5" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0B2545">VOLUME 1 (1,500 Pages)</text>
+    <text x="127.5" y="72" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0A4E6B">ACME-000001</text>
+    <text x="127.5" y="94" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#0A4E6B">to ACME-001500</text>
+    <text x="255" y="74" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0B7D79">&rarr;</text>
+    <rect x="275" y="22" width="215" height="92" rx="10" fill="#F0FDF4" stroke="#0B7D79" stroke-width="1.5"/>
+    <text x="382.5" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#115E59">VOLUME 2 (850 Pages)</text>
+    <text x="382.5" y="72" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#065F46">ACME-001501</text>
+    <text x="382.5" y="94" text-anchor="middle" font-family="Courier New, monospace" font-size="13" font-weight="700" fill="#065F46">to ACME-002350</text>
+    <text x="510" y="74" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0B2545">&rarr;</text>
+    <rect x="530" y="22" width="190" height="92" rx="10" fill="#0B2545"/>
+    <text x="625" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#38BDF8">TOTAL: 2,350 PAGES</text>
+    <text x="625" y="74" text-anchor="middle" font-family="Courier New, monospace" font-size="15" font-weight="700" fill="#38EF7D">ACME-002351</text>
+    <text x="625" y="96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#CBD5E1">Next Volume Start</text>
+  </svg>
+</div><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">Prefix: ACME<br>Separator: Hyphen<br>Padding: Six digits<br>Starting number: 1</div><p><strong>Volume 1:</strong></p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">First Bates number: ACME-000001<br>Last Bates number: ACME-001500<br>Total pages: 1,500</div><p><strong>Volume 2:</strong></p><div style="background:#F8FAFC;border-left:4px solid #0A4E6B;padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 18px;font-family:'Courier New',monospace;font-size:14px;color:#0F172A;line-height:1.65;">First Bates number: ACME-001501<br>Last Bates number: ACME-002350<br>Total pages: 850</div><p>The complete production contains 2,350 pages.</p><p>The next available number after this production is ACME-002351.</p><p style="margin-bottom:0;">This example illustrates why the next-volume starting number should always be checked before a new batch is stamped.</p></div></div>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Handling Withheld Documents and Slip Sheets</h2></div>
+<p>Some document productions include records that are withheld or handled separately because of privilege, confidentiality, or other production restrictions.</p><p>A slip sheet may be used as a placeholder where the applicable production protocol permits it.</p><p>For example, a single-page placeholder might identify a withheld document without revealing its protected contents.</p><p>The Bates number assigned to that placeholder should be recorded consistently in the production index and any required privilege log.</p><p>Do not automatically remove a document and renumber everything that follows. Whether to use a slip sheet, preserve an existing number, or revise a production range depends on the applicable protocol and legal instructions.</p><p>For documents produced with partial redactions, the page typically retains its Bates identifier while redacted portions are marked according to the production specifications. When entire documents or pages are withheld, how numbering gaps are logged or slip-sheeted is governed by the agreed ESI protocol, protective order, or court instructions.</p>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Common Bates Numbering Mistakes to Avoid</h2></div>
+<div class="dtl-art-grid-2"><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Incorrect starting number</h3><p>An incorrect starting number can affect every page in the production. Confirm the previous production&#x27;s ending number before beginning a supplemental batch.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Wrong page count</h3><p>A missing page or an unexpected page can shift the entire sequence. Check the actual PDF page count before stamping.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Duplicate identifiers</h3><p>Two different pages should not receive the same identifier within a numbering scheme that requires unique Bates numbers. Maintain a production index and check earlier ranges.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Inconsistent formatting</h3><p>Changing the prefix, separator, or digit width without a documented reason can make records harder to identify. Follow one agreed format.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Insufficient page margins</h3><p>A stamp placed too close to the edge may be clipped when printed. Review the output at normal viewing size and, where relevant, in a printed copy.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Covering important information</h3><p>A Bates stamp should not obscure signatures, dates, document text, or other relevant content. Check the placement before processing the full production.</p></div><div class="dtl-mistake-card"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Not checking the final output</h3><p>A completed stamping process does not automatically mean the production is correct. Review the first page, last page, selected middle pages, and document-level index.</p></div></div>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Bates Numbering and Electronic Discovery</h2></div>
+<p>Bates numbering is widely used in electronic discovery because it provides a practical way to reference pages across large document productions.</p><p>During discovery, parties may exchange electronically stored information such as emails, spreadsheets, PDFs, reports, and scanned documents.</p><p>A production protocol may specify how documents should be identified, whether page-level Bates numbers are required, how native files should be handled, and how confidentiality designations should appear.</p><p>In the United States, <a href="https://www.law.cornell.edu/rules/frcp/rule_34" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Federal Rule of Civil Procedure 34</a> addresses the production of documents and electronically stored information. It does not establish one universal Bates numbering format for every case.</p><p>The parties&#x27; agreements, applicable court rules, local requirements, and case-specific instructions may determine the actual production format.</p><p>For that reason, legal teams should confirm their numbering requirements before stamping or delivering a production.</p>
+<div class="dtl-refs-card"><h3>Primary References and Technical Standards</h3>
+<ul style="margin:0;padding-left:20px;line-height:1.75;font-size:14.5px;color:#334155;"><li><a href="https://www.law.cornell.edu/rules/frcp/rule_34" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Cornell Legal Information Institute: Federal Rules of Civil Procedure Rule 34 (Producing Documents &amp; ESI)</a></li><li><a href="https://edrm.net/resources/frameworks-and-standards/edrm-model/" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">EDRM: Electronic Discovery Reference Model Framework</a></li><li><a href="https://thesedonaconference.org/" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">The Sedona Conference: Electronic Discovery &amp; ESI Guidance</a></li><li><a href="https://patents.google.com/patent/US484391A/en" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Historical Patent Record: Edwin G. Bates, U.S. Patent No. 484,391 (Consecutive-Numbering Machine, Oct. 18, 1892)</a></li><li><a href="https://helpx.adobe.com/acrobat/desktop/edit-documents/apply-bates-numbering/add-bates.html" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Software Documentation: Adobe Acrobat Pro – Add Bates Numbering</a></li><li><a href="https://www.foxit.com/resource-hub/user-guide/foxit-pdf-editor-for-windows/bates-numbering-pro-only/" target="_blank" rel="noopener noreferrer" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">Software Documentation: Foxit PDF Editor – Bates Numbering (Pro Only)</a></li></ul></div>
+    </section>
+
+    <section class="dtl-content-section" aria-label="Frequently Asked Questions and Checklist">
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Frequently Asked Questions About Bates Numbering</h2></div>
+<div class="dtl-faq-list">
+<details class="dtl-faq-details" open><summary class="dtl-faq-summary">What is a Bates number?</summary><div class="dtl-faq-body"><p>A Bates number is a unique sequential identifier assigned to a page in a document production. It commonly includes a prefix, separator, and numerical sequence.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">What is the difference between Bates numbering and regular page numbering?</summary><div class="dtl-faq-body"><p>Regular PDF page numbering usually starts again for each file. Bates numbering can continue across an entire production, making individual pages easier to reference across multiple documents.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">How do I calculate a Bates numbering range?</summary><div class="dtl-faq-body"><p>Subtract the starting number from the ending number and add one to calculate the inclusive page count.</p><p>For example, 001001 through 001250 contains 250 pages.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">How do I calculate the ending Bates number?</summary><div class="dtl-faq-body"><p>Add the total number of pages to the starting number and subtract one.</p><p>For example, a production starting at 1001 with 250 pages ends at 1250.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">What Bates number should the next volume start with?</summary><div class="dtl-faq-body"><p>The next volume normally begins with the number immediately after the previous volume&#x27;s ending number, subject to the production protocol.</p><p>If Volume 1 ends at ACME-001500, the next available number is ACME-001501.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">How many digits should a Bates number contain?</summary><div class="dtl-faq-body"><p>Six digits are commonly used for smaller productions, while seven or eight digits may be appropriate for larger collections. The correct length depends on the expected volume and the agreed production format.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Can I use Excel to generate Bates numbers?</summary><div class="dtl-faq-body"><p>Yes. Excel&#x27;s TEXT function can combine a prefix with a sequential number and leading zeros. Excel can also help prepare document-level indexes, but it does not stamp numbers onto PDF pages by itself.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Can I Bates stamp multiple PDF files together?</summary><div class="dtl-faq-body"><p>Yes. A PDF stamping tool that supports multiple files can apply a continuous sequence across the selected documents. Confirm the file order and page counts before processing.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Can I skip the first page of a PDF when Bates stamping?</summary><div class="dtl-faq-body"><p>Some tools provide an option to skip a selected page. Whether that is appropriate depends on the production instructions. Check whether the skipped page should remain unnumbered or be handled another way.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Are Bates numbers required by every court?</summary><div class="dtl-faq-body"><p>No single Bates numbering format is required for every legal matter. Requirements can depend on court rules, local procedures, agreements between the parties, and the applicable ESI protocol.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Is the DiscoveryTechLab Bates Number Calculator free?</summary><div class="dtl-faq-body"><p>The DiscoveryTechLab Bates Number Calculator is presented as a free browser-based utility. It includes range calculation, multi-document indexing, Excel formula generation, and PDF Bates stamping.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Are PDF files uploaded to a server when using the browser stamper?</summary><div class="dtl-faq-body"><p>In the current calculator implementation, selected PDF files are loaded and stamped in browser memory via client-side JavaScript (pdf-lib) without uploading file contents to a DiscoveryTechLab server; practical batch size depends on your device memory and browser stability. Users should still follow their organization&#x27;s security policies and avoid using untrusted devices for confidential material.</p></div></details>
+<details class="dtl-faq-details"><summary class="dtl-faq-summary">Can I download a Bates numbering report?</summary><div class="dtl-faq-body"><p>Yes. The range calculator provides options to copy results and download CSV or PDF reports. The multi-document index also provides a CSV export for spreadsheet workflows.</p></div></details>
+</div>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Final Bates Numbering Checklist</h2></div>
+<p>Before delivering a numbered document production, review the following:</p><div style="background:#F0FDF4;border:1px solid #BBF7D0;border-left:5px solid #0B7D79;border-radius:12px;padding:18px 20px;margin:0 0 18px;"><div class="dtl-checklist-grid"><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Confirm the correct production prefix.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Check the separator and number padding.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Verify the starting and ending numbers.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Confirm the actual page count.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Check the inclusive range calculation.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Verify the next-volume starting number.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Review document order in multi-file productions.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Check for duplicate or missing identifiers.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Confirm the placement of page stamps.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Review confidentiality legends where applicable.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Check slip-sheet and privilege-log requirements.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Open and inspect the final stamped PDF files.</span></div><div class="dtl-check-pill"><svg class="dtl-check-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Save the production index and required reports.</span></div></div></div>
+<div class="dtl-art-h2-wrap"><h2 class="dtl-art-h2">Final Thoughts</h2></div>
+<p>Bates numbering is an important part of organizing and referencing legal document productions. A consistent sequence makes it easier to identify pages, track multiple files, and communicate about specific records during discovery and litigation.</p><p>The most important steps are to confirm the numbering format, calculate the range using inclusive counting, maintain a clear document index, and inspect the final stamped files.</p><p>For teams that need to calculate Bates ranges, organize multiple documents, generate Excel formulas, or stamp PDF files, the <a href="https://discoverytechlab.com/bates-number-calculator/" style="color:#0A4E6B;font-weight:600;text-decoration:underline;">DiscoveryTechLab Bates Number Calculator</a> brings these tasks together in one browser-based utility.</p><p>Start with the free Bates Number Calculator:</p><p><a href="https://discoverytechlab.com/bates-number-calculator/" style="color:#0A4E6B;font-weight:700;text-decoration:underline;">https://discoverytechlab.com/bates-number-calculator/</a></p><p style="margin-bottom:0;">Always verify the final numbering format and production requirements against the applicable ESI protocol, court instructions, and legal guidance before delivering documents.</p><div style="background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #D97706;border-radius:8px;padding:14px 18px;margin-top:16px;font-size:13.5px;line-height:1.65;color:#334155;"><strong>Educational Disclaimer:</strong> This article and the DiscoveryTechLab Bates Number Calculator are provided for educational and planning purposes only and do not constitute legal advice. Always verify production formats, numbering rules, and redaction or privilege-log requirements with qualified legal counsel and applicable court rules or ESI agreements.</div>
+    </section>
+  </main>
+
+  <footer class="dtl-gh-footer">
+    <div class="dtl-gh-footer-inner">
+      <div>
+        <strong>DiscoveryTechLab</strong> &mdash; Legal Technology Research &amp; Browser-Based eDiscovery Utilities
+      </div>
+      <div>
+        <a href="https://discoverytechlab.com/" target="_blank" rel="noopener noreferrer">discoverytechlab.com</a>
+        &nbsp;|&nbsp;
+        <a href="https://discoverytechlab.com/bates-number-calculator/" target="_blank" rel="noopener noreferrer">Live Bates Number Calculator</a>
+        &nbsp;|&nbsp;
+        <a href="mailto:info@discoverytechlab.com">info@discoverytechlab.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="assets/js/vendor/pdf-lib.min.js"></script>
+  <script defer src="assets/js/bates-number-calculator.js"></script>
+</body>
+</html>
