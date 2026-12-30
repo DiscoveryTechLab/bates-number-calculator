@@ -97,7 +97,7 @@ No build step, Node bundler, or backend runtime is required.
 ### Option 1: Open Directly in a Browser
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/<your-username>/bates-number-calculator.git
+   git clone https://github.com/DiscoveryTechLab/bates-number-calculator.git
    cd bates-number-calculator
    ```
 2. Open `index.html` in a modern desktop or mobile browser.
